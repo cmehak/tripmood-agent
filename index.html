@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>TripMood AI 🌍</h2>
+
+<input id="query" placeholder="Describe your trip..." size="50">
+<button onclick="send()">Plan</button>
+
+<pre id="result"></pre>
+
+<script>
+async function send() {
+  const query = document.getElementById("query").value;
+
+  const res = await fetch("http://127.0.0.1:5000/plan", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({query})
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
