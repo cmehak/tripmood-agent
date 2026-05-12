@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 import os
 from groq import Groq
@@ -12,9 +12,13 @@ CORS(app)
 # Initialize Groq client
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
+# @app.route("/")
+# def home():
+#     return "TripMood Groq Agent is running 🚀"
+
 @app.route("/")
 def home():
-    return "TripMood Groq Agent is running 🚀"
+    return render_template("index.html")
 
 @app.route("/plan", methods=["POST"])
 def plan_trip():
